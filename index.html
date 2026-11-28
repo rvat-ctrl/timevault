@@ -1044,6 +1044,65 @@
         .getElementById("cancel-delete-account-btn")
         .addEventListener("click", closeDeleteAccountModal);
 
+      async function deleteAccountCascade(accountId) {
+        let { data: fundingRows, error } = await supabaseClient
+          .from("transactions")
+          .select("funding_id")
+          .eq("account_id", accountId)
+          .not("funding_id", "is", null);
+
+        if (error) throw error;
+
+        const fundingIds = [
+          ...new Set(fundingRows.map((row) => row.funding_id)),
+        ];
+
+        if (fundingIds.length > 0) {
+          const { error: fundingDeleteError } = await supabaseClient
+            .from("transactions")
+            .delete()
+            .in("funding_id", fundingIds);
+
+          if (fundingDeleteError) throw fundingDeleteError;
+        }
+
+        let transferRows;
+        ({ data: transferRows, error } = await supabaseClient
+          .from("transactions")
+          .select("transfer_id")
+          .eq("account_id", accountId)
+          .not("transfer_id", "is", null));
+
+        if (error) throw error;
+
+        const transferIds = [
+          ...new Set(transferRows.map((row) => row.transfer_id)),
+        ];
+
+        if (transferIds.length > 0) {
+          const { error: transferDeleteError } = await supabaseClient
+            .from("transactions")
+            .delete()
+            .in("transfer_id", transferIds);
+
+          if (transferDeleteError) throw transferDeleteError;
+        }
+
+        const { error: plainDeleteError } = await supabaseClient
+          .from("transactions")
+          .delete()
+          .eq("account_id", accountId);
+
+        if (plainDeleteError) throw plainDeleteError;
+
+        const { error: accountDeleteError } = await supabaseClient
+          .from("accounts")
+          .delete()
+          .eq("id", accountId);
+
+        if (accountDeleteError) throw accountDeleteError;
+      }
+      
       document
         .getElementById("confirm-delete-account-btn")
         .addEventListener("click", async () => {
