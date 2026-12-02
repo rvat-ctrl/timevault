@@ -8,23 +8,84 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h2>Log In</h2>
+    <header id="app-header">
+      <h1>TimeVault</h1>
+    </header>
 
-    <input id="email" type="email" placeholder="Email" /><br /><br />
-    <input id="password" type="password" placeholder="Password" /><br /><br />
-
-    <button id="login-btn">Log In</button>
-    <button id="signup-btn">Sign Up (new account)</button>
+    <!--AUTH-->
+    <p>Log-In or Sign-Up</p>
+    <div id="auth-buttons">
+      <button id="open-login-modal-btn">Log In</button>
+      <button id="open-signup-modal-btn">Sign Up (new account)</button>
+      <button id="logout-btn">Log Out</button>
+    </div>
 
     <p id="status"></p>
-    <button id="logout-btn">Log Out</button>
+
+    <div id="login-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Log In</h2>
+
+        <input id="email" type="email" placeholder="Email" /><br /><br />
+        <input
+          id="password"
+          type="password"
+          placeholder="Password"
+        /><br /><br />
+
+        <div class="modal-buttons">
+          <button id="login-btn">Log In</button>
+          <button id="cancel-login-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="signup-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Sign Up</h2>
+
+        <input id="signup-email" type="email" placeholder="Email" /><br /><br />
+        <input
+          id="signup-email-confirm"
+          type="email"
+          placeholder="Confirm Email"
+        /><br /><br />
+        <input
+          id="signup-password"
+          type="password"
+          placeholder="Password"
+        /><br /><br />
+
+        <div class="modal-buttons">
+          <button id="signup-btn">Sign Up</button>
+          <button id="cancel-signup-btn">Cancel</button>
+        </div>
+        <p id="signup-status"></p>
+      </div>
+    </div>
 
     <hr />
     <!--ACCOUNTS-->
-    <!-- Your existing accounts list area -->
+    <h2>Your Accounts</h2>
     <div id="accounts-section">
-      <button id="open-add-account-btn">+ Add Account</button>
+      <p id="accounts-total-balance"></p>
       <div id="accounts-list"></div>
+      <br />
+      <button id="open-add-account-btn">+ Add Account</button>
+      <button id="open-delete-account-modal-btn">Delete Account</button>
+      <div id="delete-account-modal" class="modal hidden">
+        <div class="modal-content">
+          <h2>Delete Account</h2>
+
+          <select id="delete-account-select"></select>
+
+          <div class="modal-buttons">
+            <button id="confirm-delete-account-btn">Delete</button>
+            <button id="cancel-delete-account-btn">Cancel</button>
+          </div>
+          <p id="delete-account-status"></p>
+        </div>
+      </div>
     </div>
     <!-- The modal, hidden by default -->
     <div id="add-account-modal" class="modal hidden">
@@ -58,46 +119,33 @@
       </div>
     </div>
 
-    <br />
-    <!--FUNDINGS-->
-    <button id="open-funding-modal-btn">+ Add Funding</button>
-    <div id="funding-modal" class="modal hidden">
+    <hr />
+    <!--TRANSACTIONS-->
+    <button id="open-transaction-modal-btn">+ Add Transactions</button>
+    <div id="add-transaction-modal" class="modal hidden">
       <div class="modal-content">
-        <h2>New Income / Funding</h2>
-
-        <select id="funding-income-account"></select>
+        <h2>Add Transaction</h2>
+        <input id="tx-amount" type="number" step="0.01" placeholder="Amount" />
+        <button id="tx-sign-toggle" type="button">− Expense</button>
         <br /><br />
+        <input id="tx-title" type="text" placeholder="Title" /><br /><br />
         <input
-          id="funding-income-amount"
-          type="number"
-          step="0.01"
-          placeholder="Amount"
-        />
-        <br /><br />
-        <input id="funding-income-title" type="text" placeholder="Title" />
-        <br /><br />
-        <input
-          id="funding-income-description"
+          id="tx-description"
           type="text"
-          placeholder="Description (optional)"
-        />
+          placeholder="Description"
+        /><br /><br />
+        <input id="tx-date" type="date" /><br /><br />
+        <select id="tx-account"></select>
         <br /><br />
-        <input id="funding-income-date" type="date" />
-
-        <hr />
-
-        <h3>Fund Accounts</h3>
-        <div id="funding-rows" class="funding-rows-scroll"></div>
-        <button id="add-funding-row-btn">+ Add Row</button>
-
         <div class="modal-buttons">
-          <button id="save-funding-btn">Save</button>
-          <button id="cancel-funding-btn">Cancel</button>
+          <button id="add-tx-btn">Add Transaction</button>
+          <button id="cancel-transaction-btn">Cancel</button>
         </div>
-        <p id="funding-status"></p>
+        <p id="tx-status"></p>
       </div>
     </div>
 
+    <!--TRANSFERS-->
     <button id="open-transfer-modal-btn">+ Transfer</button>
     <div id="transfer-modal" class="modal hidden">
       <div class="modal-content">
@@ -132,49 +180,57 @@
       </div>
     </div>
 
-    <button id="open-delete-account-modal-btn">Delete Account</button>
-    <div id="delete-account-modal" class="modal hidden">
+    <!--FUNDINGS-->
+    <button id="open-funding-modal-btn">+ Add Funding</button>
+    <div id="funding-modal" class="modal hidden">
       <div class="modal-content">
-        <h2>Delete Account</h2>
+        <h2>New Income / Funding</h2>
 
-        <select id="delete-account-select"></select>
+        <select id="funding-income-account"></select>
+        <br /><br />
+        <input
+          id="funding-income-amount"
+          type="number"
+          step="0.01"
+          placeholder="Amount"
+        />
+        <br /><br />
+        <input id="funding-income-title" type="text" placeholder="Title" />
+        <br /><br />
+        <input
+          id="funding-income-description"
+          type="text"
+          placeholder="Description (optional)"
+        />
+        <br /><br />
+        <input id="funding-income-date" type="date" />
+
+        <hr />
+
+        <h3>Fund Accounts</h3>
+        <div id="funding-rows" class="funding-rows-scroll"></div>
+        <button id="add-funding-row-btn">+ Add Row</button>
+
+        <p id="funding-total-allocated"></p>
+        <p id="funding-remaining-income"></p>
 
         <div class="modal-buttons">
-          <button id="confirm-delete-account-btn">Delete</button>
-          <button id="cancel-delete-account-btn">Cancel</button>
+          <button id="save-funding-btn">Save</button>
+          <button id="cancel-funding-btn">Cancel</button>
         </div>
-        <p id="delete-account-status"></p>
+        <p id="funding-status"></p>
       </div>
     </div>
 
-    <hr />
-    <!--TRANSACTIONS-->
-    <h2>Add Transaction</h2>
-    <input
-      id="tx-amount"
-      type="number"
-      step="0.01"
-      placeholder="Amount (use - for expenses)"
-    />
-    <br /><br />
-    <input id="tx-title" type="text" placeholder="Title" /><br /><br />
-    <input id="tx-date" type="date" /><br /><br />
-    <input
-      id="tx-description"
-      type="text"
-      placeholder="Description"
-    /><br /><br />
-    <select id="tx-account"></select>
-    <br /><br />
-    <button id="add-tx-btn">Add Transaction</button>
-    <p id="tx-status"></p>
-
-    <hr />
     <!--TRANSACTIONS-LIST-->
+    <hr />
     <h2>Your Transactions</h2>
+    <select id="filter-account">
+      <option value="">All Accounts</option>
+    </select>
     <button id="refresh-btn">Refresh</button>
     <p id="balance"></p>
-    <ul id="tx-list"></ul>
+    <ul id="tx-list" class="transaction-list-scroll"></ul>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
@@ -203,17 +259,78 @@
       const emailInput = document.getElementById("email");
       const passwordInput = document.getElementById("password");
       const status = document.getElementById("status");
+      //Log-In Modal - V4
+      const loginModal = document.getElementById("login-modal");
 
+      function openLoginModal() {
+        loginModal.classList.remove("hidden");
+      }
+
+      function closeLoginModal() {
+        loginModal.classList.add("hidden");
+      }
+
+      document
+        .getElementById("open-login-modal-btn")
+        .addEventListener("click", openLoginModal);
+
+      document
+        .getElementById("cancel-login-btn")
+        .addEventListener("click", closeLoginModal);
+      //Sign-Up Modal - V4
+      const signupModal = document.getElementById("signup-modal");
+
+      function openSignupModal() {
+        signupModal.classList.remove("hidden");
+      }
+
+      function closeSignupModal() {
+        signupModal.classList.add("hidden");
+
+        document.getElementById("signup-email").value = "";
+        document.getElementById("signup-email-confirm").value = "";
+        document.getElementById("signup-password").value = "";
+        document.getElementById("signup-status").textContent = "";
+      }
+
+      document
+        .getElementById("open-signup-modal-btn")
+        .addEventListener("click", openSignupModal);
+
+      document
+        .getElementById("cancel-signup-btn")
+        .addEventListener("click", closeSignupModal);
+
+      //Log-In - V0
       document
         .getElementById("signup-btn")
         .addEventListener("click", async () => {
+          const signupEmail = document.getElementById("signup-email").value;
+          const signupEmailConfirm = document.getElementById(
+            "signup-email-confirm",
+          ).value;
+          const signupPassword =
+            document.getElementById("signup-password").value;
+          const signupStatus = document.getElementById("signup-status");
+
+          if (signupEmail !== signupEmailConfirm) {
+            signupStatus.textContent = "Emails do not match.";
+            return;
+          }
+
           const { error } = await supabaseClient.auth.signUp({
-            email: emailInput.value,
-            password: passwordInput.value,
+            email: signupEmail,
+            password: signupPassword,
           });
-          status.textContent = error
-            ? error.message
-            : "Account created! Check your email if confirmation is required, then log in.";
+
+          if (error) {
+            signupStatus.textContent = error.message;
+            return;
+          }
+
+          status.textContent =
+            "Account created! Check your email if confirmation is required, then log in.";
+          closeSignupModal();
         });
 
       document
@@ -224,6 +341,10 @@
             password: passwordInput.value,
           });
           status.textContent = error ? error.message : "Logged in!";
+
+          if (!error) {
+            closeLoginModal();
+          }
         });
 
       document
@@ -243,6 +364,51 @@
       });
 
       //Transaction Functions - v1
+      const transactionModal = document.getElementById("add-transaction-modal");
+
+      //Sign Toggle - V4
+      let txSign = -1; // -1 = expense (negative), 1 = income (positive)
+
+      function updateTxSignButton() {
+        const signButton = document.getElementById("tx-sign-toggle");
+        signButton.textContent = txSign === -1 ? "− Expense" : "+ Income";
+      }
+
+      document
+        .getElementById("tx-sign-toggle")
+        .addEventListener("click", () => {
+          txSign = txSign === -1 ? 1 : -1;
+          updateTxSignButton();
+        });
+
+      function openTransactionModal() {
+        transactionModal.classList.remove("hidden");
+      }
+
+      function closeTransactionModal() {
+        transactionModal.classList.add("hidden");
+
+        document.getElementById("tx-amount").value = "";
+        document.getElementById("tx-title").value = "";
+        document.getElementById("tx-description").value = "";
+        document.getElementById("tx-date").value = "";
+        document.getElementById("tx-account").value = "";
+
+        txSign = -1;
+        updateTxSignButton();
+
+        editingTransactionId = null;
+        document.getElementById("add-tx--btn").textContent = "Add Transaction";
+      }
+
+      document
+        .getElementById("open-transaction-modal-btn")
+        .addEventListener("click", openTransactionModal);
+
+      document
+        .getElementById("cancel-transaction-btn")
+        .addEventListener("click", closeTransactionModal);
+
       document
         .getElementById("add-tx-btn")
         .addEventListener("click", saveTransaction);
@@ -254,19 +420,28 @@
 
         const accountsList = document.getElementById("accounts-list");
         const txAccountSelect = document.getElementById("tx-account");
+        const filterAccountSelect = document.getElementById("filter-account");
+        const currentFilterValue = filterAccountSelect.value;
+
         accountsList.innerHTML = "";
         txAccountSelect.innerHTML = "";
+        filterAccountSelect.innerHTML =
+          '<option value="">All Accounts</option>';
 
         if (error) {
           console.error(error);
           return;
         }
 
+        let totalBalance = 0;
+
         data.forEach((account) => {
           const balance = account.transactions.reduce(
             (sum, t) => sum + parseFloat(t.amount),
             0,
           );
+
+          totalBalance += balance;
 
           const div = document.createElement("div");
           div.textContent =
@@ -277,14 +452,32 @@
           option.value = account.id;
           option.textContent = account.name;
           txAccountSelect.appendChild(option);
+
+          const filterOption = document.createElement("option");
+          filterOption.value = account.id;
+          filterOption.textContent = account.name;
+          filterAccountSelect.appendChild(filterOption);
         });
+
+        filterAccountSelect.value = currentFilterValue;
+
+        document.getElementById("accounts-total-balance").textContent =
+          "Total Balance: $" + totalBalance.toFixed(2);
       }
 
       async function loadTransactions() {
-        const { data, error } = await supabaseClient
+        const filterAccountId = document.getElementById("filter-account").value;
+
+        let query = supabaseClient
           .from("transactions")
           .select("*, accounts(name)")
           .order("occurred_on", { ascending: false });
+
+        if (filterAccountId) {
+          query = query.eq("account_id", filterAccountId);
+        }
+
+        const { data, error } = await query;
 
         if (error) {
           document.getElementById("balance").textContent = error.message;
@@ -338,6 +531,10 @@
       document
         .getElementById("refresh-btn")
         .addEventListener("click", loadTransactions);
+
+      document
+        .getElementById("filter-account")
+        .addEventListener("change", loadTransactions);
 
       async function checkSession() {
         const {
@@ -426,8 +623,10 @@
         .getElementById("save-account-btn")
         .addEventListener("click", saveAccount);
 
-      //ONLY ON REFRESH
+      //DATE AUTO-FILL *ONLY ON REFRESH
       document.getElementById("tx-date").valueAsDate = new Date();
+      document.getElementById("funding-income-date").valueAsDate = new Date();
+      document.getElementById("transfer-date").valueAsDate = new Date();
 
       //VERSION-3-FUNDINGS
       function createFundingRow() {
@@ -443,6 +642,7 @@
         amountInput.step = "0.01";
         amountInput.placeholder = "Amount";
         amountInput.className = "row-amount";
+        amountInput.addEventListener("input", updateFundingTotals);
 
         const titleInput = document.createElement("input");
         titleInput.type = "text";
@@ -475,6 +675,7 @@
 
       const fundingModal = document.getElementById("funding-modal");
       // SOFTLOCK BY ADDING TO MANY ROWS
+      // *FIXED BY "max-height: 150px"
       function openFundingModal() {
         fundingModal.classList.remove("hidden");
 
@@ -486,6 +687,8 @@
         );
         incomeAccountSelect.innerHTML = "";
         copyAccountOptions(incomeAccountSelect);
+
+        updateFundingTotals();
       }
 
       function closeFundingModal() {
@@ -526,6 +729,24 @@
         });
 
         return rowsData;
+      }
+
+      function updateFundingTotals() {
+        const incomeAmount =
+          parseFloat(document.getElementById("funding-income-amount").value) ||
+          0;
+
+        const rowsData = collectFundingRows();
+        const totalAllocated = rowsData.reduce(
+          (sum, row) => sum + row.amount,
+          0,
+        );
+        const remainingIncome = incomeAmount - totalAllocated;
+
+        document.getElementById("funding-total-allocated").textContent =
+          "Total Allocated: $" + totalAllocated.toFixed(2);
+        document.getElementById("funding-remaining-income").textContent =
+          "Remaining Income: $" + remainingIncome.toFixed(2);
       }
 
       async function saveFunding() {
@@ -606,6 +827,10 @@
       document
         .getElementById("save-funding-btn")
         .addEventListener("click", saveFunding);
+
+      document
+        .getElementById("funding-income-amount")
+        .addEventListener("input", updateFundingTotals);
 
       const transferModal = document.getElementById("transfer-modal");
 
@@ -786,7 +1011,10 @@
       function editTransaction(t) {
         editingTransactionId = t.id;
 
-        document.getElementById("tx-amount").value = t.amount;
+        txSign = t.amount < 0 ? -1 : 1;
+        updateTxSignButton();
+
+        document.getElementById("tx-amount").value = Math.abs(t.amount);
         document.getElementById("tx-title").value = t.title;
         document.getElementById("tx-description").value = t.description;
         document.getElementById("tx-date").value = t.occurred_on;
@@ -794,10 +1022,14 @@
 
         document.getElementById("add-tx-btn").textContent =
           "Update Transaction";
+
+        openTransactionModal();
       }
 
       async function saveTransaction() {
-        const amount = parseFloat(document.getElementById("tx-amount").value);
+        const amount =
+          Math.abs(parseFloat(document.getElementById("tx-amount").value)) *
+          txSign;
         const title = document.getElementById("tx-title").value;
         const description = document.getElementById("tx-description").value;
         const date = document.getElementById("tx-date").value;
@@ -830,6 +1062,7 @@
         txStatus.textContent = editingTransactionId
           ? "Transaction updated!"
           : "Transaction added!";
+        closeTransactionModal();
         resetTransactionForm();
         loadTransactions();
         loadAccounts();
@@ -842,6 +1075,9 @@
         document.getElementById("tx-description").value = "";
         document.getElementById("tx-date").valueAsDate = new Date();
         document.getElementById("add-tx-btn").textContent = "Add Transaction";
+
+        txSign = -1;
+        updateTxSignButton();
       }
 
       let editingTransferId = null;
@@ -924,6 +1160,7 @@
           newRow.querySelector(".row-title").value = toRow.title;
           newRow.querySelector(".row-description").value = toRow.description;
         });
+        updateFundingTotals();
 
         editingFundingId = t.funding_id;
         document.getElementById("save-funding-btn").textContent =
@@ -1102,7 +1339,7 @@
 
         if (accountDeleteError) throw accountDeleteError;
       }
-      
+
       document
         .getElementById("confirm-delete-account-btn")
         .addEventListener("click", async () => {
