@@ -345,6 +345,8 @@
           if (!error) {
             closeLoginModal();
           }
+
+          checkSession();
         });
 
       document
@@ -353,6 +355,8 @@
           await supabaseClient.auth.signOut();
           document.getElementById("tx-list").innerHTML = "";
           document.getElementById("balance").textContent = "";
+
+          checkSession();
         });
 
       supabaseClient.auth.onAuthStateChange((event, session) => {
