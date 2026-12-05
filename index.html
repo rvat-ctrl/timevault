@@ -8,20 +8,22 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header id="app-header">
+    <!--HEADER-BUTTONS-->
+    <header class="section-header">
       <h1>TimeVault</h1>
+      <div id="auth-buttons">
+        <div class="section-header-controls">
+          <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
+          <button id="open-login-modal-btn">Log In</button>
+          <button id="open-signup-modal-btn">Sign Up (new account)</button>
+          <button id="logout-btn">Log Out</button>
+        </div>
+        <p id="status"></p>
+      </div>
     </header>
+    <!--LOG-IN-STATUS-->
 
-    <!--AUTH-->
-    <p>Log-In or Sign-Up</p>
-    <div id="auth-buttons">
-      <button id="open-login-modal-btn">Log In</button>
-      <button id="open-signup-modal-btn">Sign Up (new account)</button>
-      <button id="logout-btn">Log Out</button>
-    </div>
-
-    <p id="status"></p>
-
+    <!--LOG-IN-MODAL-->
     <div id="login-modal" class="modal hidden">
       <div class="modal-content">
         <h2>Log In</h2>
@@ -39,7 +41,7 @@
         </div>
       </div>
     </div>
-
+    <!--SIGN-UP-MODAL-->
     <div id="signup-modal" class="modal hidden">
       <div class="modal-content">
         <h2>Sign Up</h2>
@@ -63,31 +65,24 @@
         <p id="signup-status"></p>
       </div>
     </div>
-
     <hr />
-    <!--ACCOUNTS-->
-    <h2>Your Accounts</h2>
-    <div id="accounts-section">
-      <p id="accounts-total-balance"></p>
-      <div id="accounts-list"></div>
-      <br />
-      <button id="open-add-account-btn">+ Add Account</button>
-      <button id="open-delete-account-modal-btn">Delete Account</button>
-      <div id="delete-account-modal" class="modal hidden">
-        <div class="modal-content">
-          <h2>Delete Account</h2>
 
-          <select id="delete-account-select"></select>
-
-          <div class="modal-buttons">
-            <button id="confirm-delete-account-btn">Delete</button>
-            <button id="cancel-delete-account-btn">Cancel</button>
-          </div>
-          <p id="delete-account-status"></p>
-        </div>
+    <!--ACCOUNT-BUTTONS-->
+    <div class="section-header">
+      <h2>Your Accounts</h2>
+      <div class="section-header-controls">
+        <button id="open-add-account-btn">+ Add Account</button>
+        <button id="open-delete-account-modal-btn">Delete Account</button>
       </div>
     </div>
-    <!-- The modal, hidden by default -->
+    <!--ACCOUNT-LIST-->
+    <div id="accounts-section" class="card-1">
+      <p id="accounts-total-balance"></p>
+      <div class="card-2">
+        <div id="accounts-list"></div>
+      </div>
+    </div>
+    <!--ADD-ACCOUNT-MODAL-->
     <div id="add-account-modal" class="modal hidden">
       <div class="modal-content">
         <h2>New Account</h2>
@@ -118,10 +113,48 @@
         <p id="account-status"></p>
       </div>
     </div>
+    <!--DELETE-ACCOUNT-MODAL-->
+    <div id="delete-account-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2>Delete Account</h2>
+
+        <select id="delete-account-select"></select>
+
+        <div class="modal-buttons">
+          <button id="confirm-delete-account-btn">Delete</button>
+          <button id="cancel-delete-account-btn">Cancel</button>
+        </div>
+        <p id="delete-account-status"></p>
+      </div>
+    </div>
 
     <hr />
-    <!--TRANSACTIONS-->
-    <button id="open-transaction-modal-btn">+ Add Transactions</button>
+    <!--TRANSACTION-BUTTONS-->
+    <div class="section-header">
+      <h2>Your Transactions</h2>
+      <div class="section-header-controls">
+        <button id="open-transaction-modal-btn">+ Add Transactions</button>
+        <button id="open-transfer-modal-btn">+ Transfer</button>
+        <button id="open-funding-modal-btn">+ Add Funding</button>
+      </div>
+    </div>
+
+    <div class="card-1">
+      <div class="section-header">
+        <p id="balance"></p>
+        <div class="section-header-controls">
+          <select id="filter-account">
+            <option value="">All Accounts</option>
+          </select>
+          <button id="refresh-btn">Refresh</button>
+        </div>
+      </div>
+      <div class="card-2">
+        <!--TRANSACTIONS-LIST-->
+        <ul id="tx-list" class="transaction-list-scroll"></ul>
+      </div>
+    </div>
+    <!--TRANSACTION-MODAL-->
     <div id="add-transaction-modal" class="modal hidden">
       <div class="modal-content">
         <h2>Add Transaction</h2>
@@ -144,9 +177,7 @@
         <p id="tx-status"></p>
       </div>
     </div>
-
-    <!--TRANSFERS-->
-    <button id="open-transfer-modal-btn">+ Transfer</button>
+    <!--TRANSFER-MODAL-->
     <div id="transfer-modal" class="modal hidden">
       <div class="modal-content">
         <h2>New Transfer</h2>
@@ -179,9 +210,7 @@
         <p id="transfer-status"></p>
       </div>
     </div>
-
-    <!--FUNDINGS-->
-    <button id="open-funding-modal-btn">+ Add Funding</button>
+    <!--FUNDING-MODAL-->
     <div id="funding-modal" class="modal hidden">
       <div class="modal-content">
         <h2>New Income / Funding</h2>
@@ -221,16 +250,6 @@
         <p id="funding-status"></p>
       </div>
     </div>
-
-    <!--TRANSACTIONS-LIST-->
-    <hr />
-    <h2>Your Transactions</h2>
-    <select id="filter-account">
-      <option value="">All Accounts</option>
-    </select>
-    <button id="refresh-btn">Refresh</button>
-    <p id="balance"></p>
-    <ul id="tx-list" class="transaction-list-scroll"></ul>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>

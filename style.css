@@ -1,10 +1,106 @@
+:root {
+  --bg-dark: hsl(0, 0%, 85%);
+  --bg: hsl(0, 0%, 90%);
+  --bg-light: hsl(0, 0%, 95%);
+  --text: hsl(0, 0%, 5%);
+  --text-muted: hsl(0, 0%, 30%);
+
+  --space-xs: 0.25rem; /* 4px  - tight gaps, e.g. between a label and its input */
+  --space-sm: 0.5rem; /* 8px  - small internal padding */
+  --space-md: 1rem; /* 16px - your "default" gap, most things */
+  --space-lg: 1.5rem; /* 24px - section padding, like your modals */
+  --space-xl: 2.5rem; /* 40px - separating major sections */
+}
+.dark {
+  --bg-dark: hsl(0, 0%, 5%);
+  --bg: hsl(0, 0%, 10%);
+  --bg-light: hsl(0, 0%, 15%);
+  --text: hsl(0, 0%, 95%);
+  --text-muted: hsl(0, 0%, 70%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%; /* 1rem = 16px on most browsers — our baseline */
+}
+
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: var(--bg-dark);
+  color: var(--text);
+}
+
+#app-header {
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--bg);
+}
+
+#status {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+#auth-buttons {
+  display: grid;
+  grid-template-rows: 2;
+}
+
+#accounts-total-balance {
+  margin: var(--space-sm);
+  margin-left: 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.section-header-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.card-1 {
+  background-color: var(--bg);
+  margin: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: 14px;
+  border: 1px, solid, var(--bg-light);
+}
+
+.card-2 {
+  background-color: var(--bg-light);
+  margin: var(--space-xs);
+  padding: var(--space-sm);
+  border-radius: 8px;
+  border: 1px, solid, var(--bg-dark);
+}
+
 .modal {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: hsla(0, 0%, 0%, 0.5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,8 +112,8 @@
 }
 
 .modal-content {
-  background: white;
-  padding: 1.5rem;
+  background: var(--bg-dark);
+  padding: var(--space-lg);
   border-radius: 12px;
   width: 85%;
   max-width: 320px;
