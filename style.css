@@ -5,6 +5,9 @@
   --text: hsl(0, 0%, 5%);
   --text-muted: hsl(0, 0%, 30%);
 
+  --outline-dark: hsl(0, 0%, 75%);
+  --outline-light: hsl(0, 0%, 85%);
+
   --space-xs: 0.25rem; /* 4px  - tight gaps, e.g. between a label and its input */
   --space-sm: 0.5rem; /* 8px  - small internal padding */
   --space-md: 1rem; /* 16px - your "default" gap, most things */
@@ -17,6 +20,9 @@
   --bg-light: hsl(0, 0%, 15%);
   --text: hsl(0, 0%, 95%);
   --text-muted: hsl(0, 0%, 70%);
+
+  --outline-dark: hsl(0, 0%, 15%);
+  --outline-light: hsl(0, 0%, 25%);
 }
 
 *,
@@ -43,12 +49,28 @@ body {
   color: var(--text);
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1 {
+  margin-block: var(--space-sm);
+}
+
+h2 {
+  margin-block: var(--space-xs);
+}
+
 #app-header {
   padding: var(--space-md) var(--space-lg);
   background-color: var(--bg);
 }
 
 #status {
+  font-size: 0.75rem;
   color: var(--text-muted);
   margin: 0;
 }
@@ -58,9 +80,11 @@ body {
   grid-template-rows: 2;
 }
 
-#accounts-total-balance {
-  margin: var(--space-sm);
-  margin-left: 0;
+#accounts-total-balance,
+#balance {
+  margin: 0;
+  margin-block: var(--space-sm);
+  font-size: 1.125rem;
 }
 
 .section-header {
@@ -68,22 +92,44 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-md);
-  margin-bottom: var(--space-sm);
+  background-color: var(--bg);
+  margin: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: 14px;
+  border: 1px, solid, var(--outline-dark);
 }
 
 .section-header-controls {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
   flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.section-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin: var(--space-xs);
+  padding: var(--space-sm);
+}
+
+.section-info-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
 }
 
 .card-1 {
   background-color: var(--bg);
   margin: var(--space-sm);
   padding: var(--space-md);
+  padding-top: 0;
   border-radius: 14px;
-  border: 1px, solid, var(--bg-light);
+  border: 1px, solid, var(--outline-dark);
 }
 
 .card-2 {
@@ -91,7 +137,7 @@ body {
   margin: var(--space-xs);
   padding: var(--space-sm);
   border-radius: 8px;
-  border: 1px, solid, var(--bg-dark);
+  border: 1px, solid, var(--outline-light);
 }
 
 .modal {
@@ -113,6 +159,7 @@ body {
 
 .modal-content {
   background: var(--bg-dark);
+  border: 1px, solid, var(--outline-dark);
   padding: var(--space-lg);
   border-radius: 12px;
   width: 85%;
@@ -125,6 +172,21 @@ body {
 }
 
 .transaction-list-scroll {
-  max-height: 450px;
+  max-height: 300px;
   overflow-y: auto;
+}
+
+@media (max-width: 480px) {
+  .section-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+  }
+
+  .section-header-controls {
+    justify-content: center;
+    flex-direction: row-reverse;
+  }
 }

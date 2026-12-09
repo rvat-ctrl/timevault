@@ -2,20 +2,21 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Login</title>
+    <title>Time Vault</title>
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <!--HEADER-BUTTONS-->
     <header class="section-header">
-      <h1>TimeVault</h1>
+      <h1>Time Vault</h1>
       <div id="auth-buttons">
         <div class="section-header-controls">
-          <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
           <button id="open-login-modal-btn">Log In</button>
-          <button id="open-signup-modal-btn">Sign Up (new account)</button>
+          <button id="open-signup-modal-btn">Sign Up</button>
+          <button id="theme-toggle-btn" aria-label="Toggle theme">🌙</button>
           <button id="logout-btn">Log Out</button>
         </div>
         <p id="status"></p>
@@ -76,8 +77,13 @@
       </div>
     </div>
     <!--ACCOUNT-LIST-->
-    <div id="accounts-section" class="card-1">
-      <p id="accounts-total-balance"></p>
+    <div class="card-1">
+      <div class="section-info">
+        <p id="accounts-total-balance"></p>
+        <div class="section-info-buttons">
+          <button id="open-transfer-modal-btn">+ Transfer</button>
+        </div>
+      </div>
       <div class="card-2">
         <div id="accounts-list"></div>
       </div>
@@ -134,15 +140,14 @@
       <h2>Your Transactions</h2>
       <div class="section-header-controls">
         <button id="open-transaction-modal-btn">+ Add Transactions</button>
-        <button id="open-transfer-modal-btn">+ Transfer</button>
         <button id="open-funding-modal-btn">+ Add Funding</button>
       </div>
     </div>
 
     <div class="card-1">
-      <div class="section-header">
+      <div class="section-info">
         <p id="balance"></p>
-        <div class="section-header-controls">
+        <div class="section-info-buttons">
           <select id="filter-account">
             <option value="">All Accounts</option>
           </select>
@@ -273,6 +278,23 @@
       self.addEventListener("activate", () => {
         self.clients.claim();
       });
+      //TOGGLE BUTTON FOR THEME
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+
+      function applyTheme(theme) {
+        document.documentElement.classList.toggle("dark", theme === "dark");
+        themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+      }
+
+      const savedTheme = localStorage.getItem("theme") || "dark";
+      applyTheme(savedTheme);
+
+      themeToggleBtn.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.contains("dark");
+        const newTheme = isDark ? "light" : "dark";
+        localStorage.setItem("theme", newTheme);
+        applyTheme(newTheme);
+      });
 
       //Log-In - V0
       const emailInput = document.getElementById("email");
@@ -371,7 +393,16 @@
       document
         .getElementById("logout-btn")
         .addEventListener("click", async () => {
-          await supabaseClient.auth.signOut();
+          const confirmed = window.confirm("Confirm Log Out?");
+          if (!confirmed) return;
+
+          const { error } = await supabaseClient.auth.signOut();
+
+          if (error) {
+            status.textContent = error.message;
+            return;
+          }
+
           document.getElementById("tx-list").innerHTML = "";
           document.getElementById("balance").textContent = "";
 
@@ -421,7 +452,7 @@
         updateTxSignButton();
 
         editingTransactionId = null;
-        document.getElementById("add-tx--btn").textContent = "Add Transaction";
+        document.getElementById("add-tx-btn").textContent = "Add Transaction";
       }
 
       document
