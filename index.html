@@ -65,14 +65,13 @@
         <p id="signup-status"></p>
       </div>
     </div>
-    <hr />
 
     <!--ACCOUNT-BUTTONS-->
     <div class="section-header">
-      <h2>Your Accounts</h2>
+      <h2>Accounts</h2>
       <div class="section-header-controls">
         <button id="open-add-account-btn">+ Add Account</button>
-        <button id="open-delete-account-modal-btn">Delete Account</button>
+        <button id="open-delete-account-modal-btn" class="btn-danger">🗑️ </button>
       </div>
     </div>
     <!--ACCOUNT-LIST-->
@@ -133,13 +132,12 @@
       </div>
     </div>
 
-    <hr />
     <!--TRANSACTION-BUTTONS-->
     <div class="section-header">
-      <h2>Your Transactions</h2>
+      <h2>Transactions</h2>
       <div class="section-header-controls">
-        <button id="open-transaction-modal-btn">+ Add Transactions</button>
-        <button id="open-funding-modal-btn">+ Add Funding</button>
+        <button id="open-transaction-modal-btn">+ Transactions</button>
+        <button id="open-funding-modal-btn">+ Funding</button>
       </div>
     </div>
 
@@ -408,14 +406,25 @@
           checkSession();
         });
 
+
+      function updateAuthUI(isLoggedIn) {
+        document.getElementById("open-login-modal-btn").style.display =
+          isLoggedIn ? "none" : "";
+        document.getElementById("open-signup-modal-btn").style.display =
+          isLoggedIn ? "none" : "";
+        document.getElementById("logout-btn").style.display = isLoggedIn
+          ? ""
+          : "none";
+      }
+
       supabaseClient.auth.onAuthStateChange((event, session) => {
         if (session) {
           status.textContent = "Logged in as " + session.user.email;
         } else {
           status.textContent = "Logged out";
         }
+        updateAuthUI(!!session);
       });
-
       //Transaction Functions - v1
       const transactionModal = document.getElementById("add-transaction-modal");
 
@@ -597,6 +606,7 @@
           status.textContent = "Logged in as " + session.user.email;
           loadTransactions();
           loadAccounts();
+          updateAuthUI();
         }
       }
 

@@ -2,11 +2,19 @@
   --bg-dark: hsl(0, 0%, 85%);
   --bg: hsl(0, 0%, 90%);
   --bg-light: hsl(0, 0%, 95%);
+
   --text: hsl(0, 0%, 5%);
   --text-muted: hsl(0, 0%, 30%);
 
+  --button: hsl(0, 0%, 80%);
+  --button-hover: hsl(0, 0%, 70%);
+
   --outline-dark: hsl(0, 0%, 75%);
   --outline-light: hsl(0, 0%, 85%);
+
+  --danger: hsl(0, 65%, 45%);
+  --danger-hover: hsl(0, 65%, 35%);
+  --danger-text: hsl(0, 75%, 35%);
 
   --space-xs: 0.25rem; /* 4px  - tight gaps, e.g. between a label and its input */
   --space-sm: 0.5rem; /* 8px  - small internal padding */
@@ -14,15 +22,24 @@
   --space-lg: 1.5rem; /* 24px - section padding, like your modals */
   --space-xl: 2.5rem; /* 40px - separating major sections */
 }
+
 .dark {
   --bg-dark: hsl(0, 0%, 5%);
   --bg: hsl(0, 0%, 10%);
   --bg-light: hsl(0, 0%, 15%);
+
   --text: hsl(0, 0%, 95%);
   --text-muted: hsl(0, 0%, 70%);
 
+  --button: hsl(0, 0%, 20%);
+  --button-hover: hsl(0, 0%, 30%);
+
   --outline-dark: hsl(0, 0%, 15%);
   --outline-light: hsl(0, 0%, 25%);
+
+  --danger: hsl(0, 65%, 50%);
+  --danger-text: hsl(0, 25%, 65%);
+  --danger-hover: hsl(0, 65%, 60%);
 }
 
 *,
@@ -56,6 +73,25 @@ textarea {
   font: inherit;
 }
 
+button {
+  padding: var(--space-xs) var(--space-sm);
+  background-color: var(--button);
+  border: 1px solid var(--outline-light);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+input,
+textarea,
+select {
+  padding: var(--space-xs);
+  background-color: var(--bg-dark);
+  color: var(--text);
+  border: 1px solid var(--outline-light);
+  border-radius: 6px;
+}
+
 h1 {
   margin-block: var(--space-sm);
 }
@@ -80,13 +116,21 @@ h2 {
   grid-template-rows: 2;
 }
 
-#accounts-total-balance,
-#balance {
+#accounts-total-balance {
   margin: 0;
   margin-block: var(--space-sm);
   font-size: 1.125rem;
 }
 
+#balance {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+#tx-list {
+  margin: 0;
+  padding-left: var(--space-md);
+}
 .section-header {
   display: flex;
   align-items: center;
@@ -113,7 +157,7 @@ h2 {
   justify-content: space-between;
   gap: var(--space-md);
   margin: var(--space-xs);
-  padding: var(--space-sm);
+  padding: 0;
 }
 
 .section-info-buttons {
@@ -158,8 +202,8 @@ h2 {
 }
 
 .modal-content {
-  background: var(--bg-dark);
-  border: 1px, solid, var(--outline-dark);
+  background: var(--bg);
+  border: 1px, solid, var(--outline-light);
   padding: var(--space-lg);
   border-radius: 12px;
   width: 85%;
@@ -176,11 +220,15 @@ h2 {
   overflow-y: auto;
 }
 
+/* Option B: outline-only — use instead of the background-color/color lines above */
+.btn-danger {
+  background-color: var(--button);
+  border-color: var(--danger);
+  color: var(--danger-text);
+}
+
 @media (max-width: 480px) {
   .section-header {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
     gap: var(--space-xs);
     padding: var(--space-sm);
   }
